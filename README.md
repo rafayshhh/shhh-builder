@@ -4,18 +4,20 @@
 
 # Shhh Builder
 
-**A sleek, beginner-friendly schematic viewer and holographic building assistant for Minecraft Fabric.**  
-*Zero mixins • Zero bytecode injection • 100% fair-play compliant*
+**Preview a schematic as translucent blocks and build it by hand in Minecraft 26.3.**
+
+Fabric Loader 0.20.1+ · Fabric API · Java 25+
 
 </div>
 
 ---
 
-## Overview
+## Preview your first schematic
 
-Tired of clunky, overly complex schematic tools with endless sub-menus? **Shhh Builder** brings modern UI design, simplicity, and performance to building from schematics in Minecraft.
-
-Simply place your `.litematic` or `.schem` files into `.minecraft/schematics/`, press **`V`**, and start building with translucent 3D holographic ghost blocks guiding your way.
+1. Follow the [installation steps](#installation) and open a single-player world.
+2. Use the sample house or put a `.litematic` or `.schem` file in the active instance’s `schematics/` folder.
+3. Press **V** to open Shhh Builder and select the schematic. Check its position before placing the first block.
+4. Use the translucent blocks as a guide. Adjust the opacity if the preview obscures the surrounding terrain.
 
 <div align="center">
 
@@ -29,7 +31,7 @@ Simply place your `.litematic` or `.schem` files into `.minecraft/schematics/`, 
 
 ### 1. In-World Hologram Previews
 - **Textured Ghost Blocks**: View translucent (~45% opacity default, adjustable 10%–100%) see-through blocks with full models and textures right where you want to build.
-- **6-Neighbor Face Culling**: Fully occluded interior blocks are skipped from rendering so mega-schematics never drop your framerate.
+- **6-Neighbor Face Culling**: Fully occluded interior blocks are skipped from rendering to reduce rendering work on large builds.
 - **Fail-Safe Circuit Breaker**: If an experimental shader or resource pack causes a render glitch, Shhh Builder gracefully falls back to crisp wireframes without crashing your game.
 
 ---
@@ -136,7 +138,7 @@ Shhh Builder provides a complete set of client-side chat commands that operate w
 
 ---
 
-## 📥 Installation
+## Installation
 
 1. Install **Fabric Loader** (`0.20.1` or newer) for **Minecraft 26.3**.
 2. Install **Fabric API** for 26.3.
@@ -152,7 +154,8 @@ Shhh Builder runs entirely on your local game client:
 - Transmits **zero custom network packets** to servers.
 - Contains **no automated block-placing (no printer/botting)**.
 - Functions purely as a visual reference guide and hotbar slot helper.
-- 100% safe and compliant on vanilla, survival, and competitive multiplayer servers.
+
+Check the server’s rules before using schematic overlays or hotbar assistance in multiplayer.
 
 ---
 
