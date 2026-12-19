@@ -2,13 +2,13 @@
 	"schemaVersion": 1,
 	"id": "shhh-builder",
 	"version": "${version}",
-	"name": "Shhh Builder",
-	"description": "A simple, beginner-friendly schematic viewer for building.",
+	"name": "Shhh Builder – Easy Schematics",
+	"description": "Preview .litematic and .schem builds layer by layer and count materials in your inventory and shulker boxes.",
 	"authors": [
 		"RafayShhh"
 	],
 	"contact": {
-		"homepage": "https://github.com/RafayShhh/shhh-builder",
+		"homepage": "https://www.curseforge.com/minecraft/mc-mods/shhh-builder",
 		"sources": "https://github.com/RafayShhh/shhh-builder",
 		"issues": "https://github.com/RafayShhh/shhh-builder/issues"
 	},
