@@ -17,14 +17,14 @@ bin/
 .project
 
 # Minecraft runtime run and config directories
-run/
-*/run/
-config/
-*/config/
+/run/
+/26.3/run/
+/config/
+/26.3/config/
 
 # Logs and system files
-logs/
-*/logs/
+/logs/
+/26.3/logs/
 *.log
 *.log.gz
 *.DS_Store
