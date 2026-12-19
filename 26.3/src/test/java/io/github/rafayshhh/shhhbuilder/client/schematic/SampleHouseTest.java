@@ -11,7 +11,6 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -232,13 +231,6 @@ public class SampleHouseTest {
 		assertTrue(Files.exists(tempFile));
 		assertTrue(Files.size(tempFile) > 0);
 
-		// Also write to src/main/resources so it is bundled directly into the jar
-		Path resourceDir = Path.of("src", "main", "resources", "assets", "shhh-builder", "sample");
-		Files.createDirectories(resourceDir);
-		Path resourceFile = resourceDir.resolve("sample_house.litematic");
-		NbtIo.writeCompressed(nbt, resourceFile);
-		assertTrue(Files.exists(resourceFile));
-
 		// Read back using LitematicReader
 		LitematicData data = LitematicReader.read(tempFile);
 		assertNotNull(data, "LitematicReader must successfully read sample house");
@@ -273,22 +265,10 @@ public class SampleHouseTest {
 	@Test
 	@DisplayName("Bundled sample_house.litematic in classpath can be loaded via LitematicReader")
 	public void testClasspathSampleHouseLoads(@TempDir Path tempDir) throws Exception {
-		// First ensure resource is available in test classpath or written file
-		Path resourcePath = Path.of("src", "main", "resources", "assets", "shhh-builder", "sample", "sample_house.litematic");
-		if (!Files.exists(resourcePath)) {
-			CompoundTag nbt = buildSampleHouseNbt();
-			Files.createDirectories(resourcePath.getParent());
-			NbtIo.writeCompressed(nbt, resourcePath);
-		}
-
 		Path copyTarget = tempDir.resolve("loaded_sample.litematic");
 		try (InputStream in = getClass().getResourceAsStream("/assets/shhh-builder/sample/sample_house.litematic")) {
-			if (in != null) {
-				Files.copy(in, copyTarget, StandardCopyOption.REPLACE_EXISTING);
-			} else {
-				// Fallback to reading the resource file directly
-				Files.copy(resourcePath, copyTarget, StandardCopyOption.REPLACE_EXISTING);
-			}
+			assertNotNull(in, "Missing bundled resource assets/shhh-builder/sample/sample_house.litematic");
+			Files.copy(in, copyTarget);
 		}
 
 		assertTrue(Files.exists(copyTarget));

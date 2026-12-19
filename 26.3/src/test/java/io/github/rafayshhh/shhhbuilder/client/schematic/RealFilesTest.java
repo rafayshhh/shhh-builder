@@ -54,13 +54,14 @@ public class RealFilesTest {
 	}
 
 	@Test
-	public void testAxeFilesIfPresent() throws Exception {
-		Path userHome = Path.of(System.getProperty("user.home"));
-		Path schematicsDir = userHome.resolve("AppData/Roaming/.minecraft/schematics");
+	@org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable(named = "SHHH_AXE_FIXTURES", matches = ".+")
+	public void testAxeFiles() throws Exception {
+		Path schematicsDir = Path.of(System.getenv("SHHH_AXE_FIXTURES"));
 		Path axeLite = schematicsDir.resolve("axe.litematic");
 		Path axeSchem = schematicsDir.resolve("axe.schem");
 
-		if (Files.exists(axeLite)) {
+		assertTrue(Files.isRegularFile(axeLite), "Missing fixture " + axeLite);
+		{
 			LitematicData data = LitematicReader.read(axeLite);
 			System.out.println("axe.litematic loaded:");
 			System.out.println("  Dimensions: " + data.width() + "x" + data.height() + "x" + data.length());
@@ -97,11 +98,10 @@ public class RealFilesTest {
 						"TransformedBlock state must be Cobblestone, never Stone");
 				}
 			}
-		} else {
-			System.out.println("axe.litematic not found at " + axeLite + " (skipping real file check)");
 		}
 
-		if (Files.exists(axeSchem)) {
+		assertTrue(Files.isRegularFile(axeSchem), "Missing fixture " + axeSchem);
+		{
 			LitematicData data = SchemReader.read(axeSchem);
 			System.out.println("axe.schem loaded:");
 			System.out.println("  Dimensions: " + data.width() + "x" + data.height() + "x" + data.length());
@@ -140,8 +140,6 @@ public class RealFilesTest {
 						"TransformedBlock state for axe.schem must be Cobblestone, never Stone");
 				}
 			}
-		} else {
-			System.out.println("axe.schem not found at " + axeSchem + " (skipping real file check)");
 		}
 	}
 }
